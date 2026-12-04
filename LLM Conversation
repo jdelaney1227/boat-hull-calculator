@@ -414,3 +414,67 @@ An important mismatch: that code calculates speed and draft, but your goal is wh
 To fix that, Hull needs a depth field, and add_hull needs a float check and a cargo calculation in place of the speed and draft ones. Want me to walk you through that change step by step, so you understand each edit?
 
 
+
+
+User:
+
+Okay, one of the modifications I want to add is to make the Drafter program aesthetically pleasing. Can you make this happen?
+
+
+LLM:
+
+
+Yes. Drafter lets you style the site with a theme, some CSS rules, and style options on individual components. I haven't run any of this, and I'm going from memory on a few Drafter function names. Check these against the Drafter docs page on styling before you rely on them: set_website_title, set_website_style, add_website_css, the style_ options on components, and Table. If a name is wrong, the docs will show the right one.
+
+I'd go with a navy and teal palette, which fits a boat site, and lay the results out in a table instead of plain lines of text.
+
+1. Site-wide style. Put this near the bottom, above start_server:
+
+python
+set_website_title("Hull Comparison Notebook")
+set_website_style("skeleton")  # a clean base theme; check the docs for theme names
+
+add_website_css("body", "background-color: #eef4f8; color: #1b2a35;")
+add_website_css("h1", "color: #0b3c5d; border-bottom: 3px solid #1d9e9e;")
+add_website_css("button", "background-color: #0b3c5d; color: white; "
+                          "border: none; border-radius: 6px;")
+add_website_css("button:hover", "background-color: #1d9e9e;")
+
+2. A card for the page content. Wrapping a page's content in a Div with a white background and padding makes it stand out from the page color:
+
+python
+def card(items: list) -> Div:
+    """Wrap page content in a white rounded card."""
+    return Div(*items,
+               style_background_color="white",
+               style_padding="24px",
+               style_border_radius="12px")
+
+Then in your routes, instead of Page(state, [ ... ]), use Page(state, [card([ ... ])]).
+
+3. The fleet page as a table. This replaces the loop in fleet:
+
+python
+@route
+def fleet(state: State) -> Page:
+    """List every hull in a table."""
+    rows = [["Name", "Speed (knots)", "Draft (ft)"]]
+    for hull in state.hulls:
+        rows.append([hull.name, f"{hull.speed:.1f}", f"{hull.draft:.2f}"])
+    content = [Header("My Hulls"), state.message]
+    if len(state.hulls) == 0:
+        content.append("No hulls yet.")
+    else:
+        content.append(Table(rows))
+    content.append(Button("Remove last hull", remove_last))
+    content.append(Button("Home", index))
+    return Page(state, [card(content)])
+
+The loop still iterates over state.hulls, so it still counts toward the spec's loop requirement.
+
+What this gets you. There's one theme, one color scheme, and one repeated layout. That consistency is what makes a simple site look designed. The graders also gave extra credit for "creative and impressive" sites, so spending a little effort here helps.
+
+Two things to watch.
+
+If the style_ options don't work in your Drafter version, drop the Div styles and move the same colors into add_website_css rules.
+The code is still the speed and draft version. Your design notes and diagram describe a float and cargo version. Once you decide which one you're building, I can restyle that one properly.
