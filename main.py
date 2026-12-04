@@ -70,32 +70,42 @@ def total_weight(hulls: list[Hull]) -> float:
     return total
 
 
+def card(items: list) -> Div:
+    """Wrap page content in a white rounded card (styling only)."""
+    return Div(*items,
+               style_background_color="white",
+               style_padding="24px",
+               style_border_radius="12px")
+
+
 @route
 def index(state: State) -> Page:
     """Home page."""
-    return Page(state, [
+    return Page(state, [card([
         Header("Hull Comparison Notebook"),
         "Compare boat hulls by speed and draft.",
         state.message,
+        HorizontalRule(),
         Button("Add a hull", add_page),
         Button("See my hulls", fleet),
         Button("Summary", summary),
         Button("Water settings", settings),
-    ])
+    ])])
 
 
 @route
 def add_page(state: State) -> Page:
     """Form for entering a new hull."""
-    return Page(state, [
+    return Page(state, [card([
         Header("Add a Hull"),
         "Name", TextBox("name", "Hull " + str(state.adds_count + 1)),
         "Waterline length (ft)", TextBox("length", "25"),
         "Beam (ft)", TextBox("beam", "8"),
         "Weight (lb)", TextBox("weight", "3200"),
+        HorizontalRule(),
         Button("Add", add_hull),
         Button("Cancel", index),
-    ])
+    ])])
 
 
 @route
@@ -121,16 +131,21 @@ def add_hull(state: State, name: str, length: str, beam: str,
 
 @route
 def fleet(state: State) -> Page:
-    """List every hull that has been added."""
+    """List every hull that has been added, in a table."""
     content = [Header("My Hulls"), state.message]
     if len(state.hulls) == 0:
         content.append("No hulls yet.")
-    for hull in state.hulls:
-        content.append(f"{hull.name}: {hull.speed:.1f} knots, "
-                       f"draft {hull.draft:.2f} ft")
+    else:
+        rows = []
+        for hull in state.hulls:
+            rows.append([hull.name, f"{hull.speed:.1f}",
+                         f"{hull.draft:.2f}"])
+        content.append(Table(rows, header=["Name", "Speed (knots)",
+                                           "Draft (ft)"]))
+    content.append(HorizontalRule())
     content.append(Button("Remove last hull", remove_last))
     content.append(Button("Home", index))
-    return Page(state, content)
+    return Page(state, [card(content)])
 
 
 @route
@@ -147,12 +162,13 @@ def remove_last(state: State) -> Page:
 @route
 def settings(state: State) -> Page:
     """Choose salt or fresh water."""
-    return Page(state, [
+    return Page(state, [card([
         Header("Water Settings"),
         "Current: " + state.water_type,
         SelectBox("water", ["Salt", "Fresh"], state.water_type),
+        HorizontalRule(),
         Button("Save", set_water),
-    ])
+    ])])
 
 
 @route
@@ -169,12 +185,13 @@ def summary(state: State) -> Page:
     if len(state.hulls) == 0:
         state.message = "Add a hull first."
         return index(state)
-    return Page(state, [
+    return Page(state, [card([
         Header("Summary"),
         "Fastest hull: " + fastest_hull(state.hulls),
         f"Total weight: {total_weight(state.hulls):.0f} lb",
+        HorizontalRule(),
         Button("Home", index),
-    ])
+    ])])
 
 
 # Unit tests for the helper functions
@@ -188,11 +205,20 @@ assert_equal(total_weight([Hull("a", 1, 1, 100, 1, 1),
                            Hull("b", 1, 1, 50, 1, 1)]), 150.0)
 assert_equal(fastest_hull([]), "")
 
+# Look and feel: theme, colors, and button styling
+set_website_title("Hull Comparison Notebook")
+set_website_style("skeleton")
+add_website_css("body", "background-color: #eef4f8; color: #1b2a35;")
+add_website_css("h1", "color: #0b3c5d; border-bottom: 3px solid #1d9e9e;")
+add_website_css("button", "background-color: #0b3c5d; color: white; "
+                          "border: none; border-radius: 6px;")
+add_website_css("button:hover", "background-color: #1d9e9e;")
+
 set_site_information(
     author="jackdel@udel.edu",
     description="Compare boat hulls by speed and draft.",
     sources=["https://en.wikipedia.org/wiki/Hull_speed"],
     planning="planning.pdf",
-    links=[https://github.com/jdelaney1227/boat-hull-calculator],
+    links=[],
 )
 start_server(State([], "Salt", "", 0))
