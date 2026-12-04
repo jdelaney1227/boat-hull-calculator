@@ -1,0 +1,75 @@
+Final Project Update
+Computer Science - Week 14
+Oct 4, 2026 - Version 0.0.1
+Please make sure to place UD email AND name all members of your group below. Unless your UD emails are included in this table, then you will not earn any points for this assignment when it is graded! Every person should submit their own individual worksheet.
+1) Name, Email, & URL
+Role
+Name
+Email
+Developer (You)
+Jack Delaney
+jackdel@udel.edu
+Deployed Website
+https://jdelaney1227.github.io/boat-hull-calculator/ 
+
+Make sure the URL is a clickable link that works. If the URL doesn't become a clickable link automatically, use Insert > Link. Otherwise, you might lose points: graders are often in a rush at the end of the semester, so they might not have time to fix your URL for you. 
+
+2) Summary of Feedback
+Make a list of all the features that the users enjoyed and found problematic about your final project in the feedback portion of the Final Project. Clearly note which ones are positives, and which ones are negatives. Some examples:
+"Negative: The user found the search results difficult to read because there was too much information being displayed"
+"Negative: The user found the navigation of the website hard to follow because they had to return to the home page to access another section"
+"Positive: The user liked that the website displayed their results immediately after clicking the submit button."
+"Positive: The user was able to predict what the function of the button did before clicking it, making it easier to navigate the website."
+Positive: He was able to find everything and never had any trouble going back or spending time looking for a certain page.
+Negative: He did not like the page aesthetics, noting that the pages didn’t have enough spacing and could look cleaner.
+Positive: He did like the ability to name the boat hulls; it added extra personalization.
+
+
+3) Feedback Implementation
+List the changes you made to address the negatives while preserving the things the users liked, to the extent possible, and any changes in the way you documented your web app to make it easier for the users to make sense of. If you had some negatives that you couldn't address, list them, and explain why you could not. Be detailed: "I didn't know how," for example, is not an adequate explanation. "The only way I could think of addressing this would be to do [X], which would have caused [unwanted outcome]," is much better.
+I tried to make the spacing more visually pleasing, since the page is mostly empty.
+
+
+4) Reflections
+Now that you've implemented the feedback, think about how that process went.
+
+ Brainstorm & Design
+Review the worksheets you produced in part 0 and 1of the Final Project. They should be in your deployment repository.
+What went well?
+The design was fairly simple and easy to come up with, since I'm very interested in the naval industry and rowing.
+What was challenging?
+Trying to make the calculator different and special compared to similar websites online.
+
+
+ Coding & Deployment
+Think about how you initially built your website and got it deployed on GitHub.
+What went well?
+The website ran cleanly, with no apparent errors or features that didn’t work or needed more work to be perfect.
+
+
+What was challenging?
+The user input parts were the most difficult to understand from the LLM because there wasn't much use of user input in the course up to this point; also, the pages and route functions were difficult for me.
+
+
+ Feedback & Updates
+Think about how you built your website and got it deployed on GitHub after receiving the feedback.
+What went well?
+Everything was easy to access, and there were no errors when Miles navigated my website; he was able to create and view his hulls.
+What was challenging?
+Updating the formatting to be aesthetically pleasing.
+
+
+ Future Considerations
+Think about what you might do if you did the Final Project over again, or if you had more time to keep working on it.
+What would you do differently?
+Make sure the website is aesthetically pleasing at first sight because the first thing users see is the welcome page, and if it's not up to par, then they might not use it.
+What would you add?
+I would try to come up with more ideas earlier for personalized, important features that not many others have.
+What would you keep the same?
+I would keep all the features currently in use because they are essential to the app and easy to access and use.
+
+
+Final Submission
+When you are happy with your answers for all the questions, download this file as a Word Document (docx) and upload the file to the appropriate assignment on Canvas.
+
+In addition, make sure this worksheet and all other files you have used (including prior worksheets and copies of any conversations with AI agents) have been uploaded to the GitHub repository where the website is deployed (the link at the top of this document). The repository should contain a link to a video of you demonstrating what the website does, and any other work associated with this final project.
